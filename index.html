@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%230f1724'/%3E%3Ctext x='50%25' y='50%25' dominant-baseline='middle' text-anchor='middle' font-size='10' fill='%232fb6ff'%3E5/90%3C/text%3E%3C/svg%3E">
+  <title>Ghana 5/90 Predictor</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <main class="app">
+    <header class="card hero">
+      <div>
+        <h1>Ghana 5/90 Lottery Predictor</h1>
+        <p class="subtitle">Data-driven forecasting dashboard</p>
+      </div>
+      <div class="datetime-row">
+        <span id="current-date"></span>
+        <span id="current-time"></span>
+      </div>
+      <div class="hero-btns">
+        <select id="drawSelector" class="draw-selector" aria-label="Select draw" title="Select draw">
+          <option value="">Select Draw</option>
+          <option>B2B Saturday</option>
+          <option>National Weekly Lotto</option>
+          <option>Noon Rush Saturday</option>
+          <option>NLA VAG Saturday</option>
+          <option>B2B Friday</option>
+          <option>Friday Bonanza</option>
+          <option>Noon Rush Friday</option>
+          <option>NLA VAG Friday</option>
+          <option>B2B Thursday</option>
+          <option>Fortune Thursday</option>
+          <option>Noon Rush Thursday</option>
+          <option>NLA VAG Thursday</option>
+          <option>B2B Wednesday</option>
+          <option>Mid Week</option>
+          <option>VAG West</option>
+          <option>Noon Rush Wednesday</option>
+          <option>NLA VAG Wednesday</option>
+          <option>B2B Tuesday</option>
+          <option>Lucky Tuesday</option>
+          <option>VAG East</option>
+          <option>Noon Rush Tuesday</option>
+          <option>NLA VAG Tuesday</option>
+          <option>B2B Monday</option>
+          <option>Monday Special</option>
+          <option>Noon Rush Monday</option>
+          <option>NLA VAG Monday</option>
+          <option>Sunday International</option>
+          <option>Sunday Special</option>
+          <option>Sunday Aseda</option>
+        </select>
+        <button id="predictButton" class="predict-btn" type="button">Predict Winning Numbers</button>
+        <button id="toggleAdminBtn" class="admin-toggle-btn" type="button" title="Show Admin Panel">Admin</button>
+      </div>
+    </header>
+
+    <section id="adminPanel" class="card admin-panel">
+      <h2>Admin Panel</h2>
+      <form id="adminForm" autocomplete="off">
+        <div class="form-row">
+          <label for="gameName">Game Name</label>
+          <select id="gameName" required>
+            <option value="">Select Game</option>
+            <option>B2B Saturday</option>
+            <option>National Weekly Lotto</option>
+            <option>Noon Rush Saturday</option>
+            <option>NLA VAG Saturday</option>
+            <option>B2B Friday</option>
+            <option>Friday Bonanza</option>
+            <option>Noon Rush Friday</option>
+            <option>NLA VAG Friday</option>
+            <option>B2B Thursday</option>
+            <option>Fortune Thursday</option>
+            <option>Noon Rush Thursday</option>
+            <option>NLA VAG Thursday</option>
+            <option>B2B Wednesday</option>
+            <option>Mid Week</option>
+            <option>VAG West</option>
+            <option>Noon Rush Wednesday</option>
+            <option>NLA VAG Wednesday</option>
+            <option>B2B Tuesday</option>
+            <option>Lucky Tuesday</option>
+            <option>VAG East</option>
+            <option>Noon Rush Tuesday</option>
+            <option>NLA VAG Tuesday</option>
+            <option>B2B Monday</option>
+            <option>Monday Special</option>
+            <option>Noon Rush Monday</option>
+            <option>NLA VAG Monday</option>
+            <option>Sunday International</option>
+            <option>Sunday Special</option>
+            <option>Sunday Aseda</option>
+          </select>
+        </div>
+        <div class="form-row">
+          <label for="drawDate">Date</label>
+          <input id="drawDate" type="date" required />
+        </div>
+        <div class="form-row numbers-inputs">
+          <label>Winning Numbers</label>
+          <input type="number" min="1" max="90" id="num1" required aria-label="Winning number 1" placeholder="01" />
+          <input type="number" min="1" max="90" id="num2" required aria-label="Winning number 2" placeholder="02" />
+          <input type="number" min="1" max="90" id="num3" required aria-label="Winning number 3" placeholder="03" />
+          <input type="number" min="1" max="90" id="num4" required aria-label="Winning number 4" placeholder="04" />
+          <input type="number" min="1" max="90" id="num5" required aria-label="Winning number 5" placeholder="05" />
+        </div>
+        <div class="form-row">
+          <button type="submit" class="predict-btn">Submit Result</button>
+          <button type="button" id="backupBtn" class="backup-btn">Backup Data</button>
+        </div>
+        <div id="adminMsg" class="admin-msg"></div>
+      </form>
+    </section>
+
+    <section class="card">
+      <h2>Predicted Numbers</h2>
+      <div id="predictedNumbers" class="numbers-row" aria-live="polite">
+        <span class="placeholder">Click “Predict Winning Numbers” to generate picks.</span>
+      </div>
+    </section>
+
+    <section class="grid-2">
+      <article class="card">
+        <h2>Last Draw Results</h2>
+        <div id="todayResults" class="results-panel">
+          <p class="placeholder">Loading latest draw...</p>
+        </div>
+      </article>
+
+      <article class="card">
+        <h2>Hot / Cold Numbers</h2>
+        <div id="hotColdChart" class="chart-wrap">
+          <p class="placeholder">Loading chart...</p>
+        </div>
+      </article>
+    </section>
+
+    <section class="card disclaimer" role="note" aria-label="Legal disclaimer">
+      <strong>Disclaimer:</strong>
+      <p>For statistical forecasting purposes only. Lottery is a game of chance.</p>
+      <p class="local-warning">Note: On first load this app may overwrite local cached results with the bundled <code>results.json</code>. If you have local entries you want to keep, export a backup first.</p>
+    </section>
+    <!-- placeholder for dynamic strategy comparison table -->
+    <section id="comparisonTable" class="card comparison"></section>
+  </main>
+
+  <script src="script.js" defer></script>
+</body>
+</html>

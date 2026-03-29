@@ -1,0 +1,9 @@
+{
+  "draws": [
+    { "drawName": "Monday Special", "date": "2026-03-27", "numbers": [12, 34, 56, 78, 90] },
+    { "drawName": "Lucky Tuesday", "date": "2026-03-26", "numbers": [5, 23, 45, 67, 89] },
+    { "drawName": "Midweek", "date": "2026-03-25", "numbers": [11, 22, 33, 44, 55] },
+    { "drawName": "Fortune Thursday", "date": "2026-03-24", "numbers": [10, 20, 30, 40, 50] },
+    { "drawName": "Friday Bonanza", "date": "2026-03-23", "numbers": [1, 2, 3, 4, 5] }
+  ]
+}
